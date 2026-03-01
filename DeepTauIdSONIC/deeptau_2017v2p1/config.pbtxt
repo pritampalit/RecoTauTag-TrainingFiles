@@ -1,53 +1,56 @@
 name: "deeptau_2017v2p1"
-platform: "tensorflow_graphdef"
+platform: "onnxruntime_onnx"
+max_batch_size: 1000
 version_policy {
   all {
   }
 }
-max_batch_size: 1000
-input [{
-  name: "input_tau"
-  data_type: TYPE_FP32
-  dims: [47]
-}, {
-  name: "input_inner_egamma"
-  data_type: TYPE_FP32
-  dims: [11, 11, 86]
-}, {
-  name: "input_inner_muon"
-  data_type: TYPE_FP32
-  dims: [11, 11, 64]
-}, {
-  name: "input_inner_hadrons"
-  data_type: TYPE_FP32
-  dims: [11, 11, 38]
-}, {
-  name: "input_outer_egamma"
-  data_type: TYPE_FP32
-  dims: [21, 21, 86]
-}, {
-  name: "input_outer_muon"
-  data_type: TYPE_FP32
-  dims: [21, 21, 64]
-}, {
-  name: "input_outer_hadrons"
-  data_type: TYPE_FP32
-  dims: [21, 21, 38]
-}]
-output [{
-  name: "main_output/Softmax"
-  data_type: TYPE_FP32
-  dims: [4]
-}]
+input [
+  {
+    name: "input_tau"
+    data_type: TYPE_FP32
+    dims: [47]
+  },
+  {
+    name: "input_inner_egamma"
+    data_type: TYPE_FP32
+    dims: [11, 11, 86]
+  },
+  {
+    name: "input_inner_muon"
+    data_type: TYPE_FP32
+    dims: [11, 11, 64]
+  },
+  {
+    name: "input_inner_hadrons"
+    data_type: TYPE_FP32
+    dims: [11, 11, 38]
+  },
+  {
+    name: "input_outer_egamma"
+    data_type: TYPE_FP32
+    dims: [21, 21, 86]
+  },
+  {
+    name: "input_outer_muon"
+    data_type: TYPE_FP32
+    dims: [21, 21, 64]
+  },
+  {
+    name: "input_outer_hadrons"
+    data_type: TYPE_FP32
+    dims: [21, 21, 38]
+  }
+]
+
+output [
+  {
+    name: "main_output/Softmax"
+    data_type: TYPE_FP32
+    dims: [4]
+  }
+]
+
 dynamic_batching {
   preferred_batch_size: [16, 32]
-}
-model_repository_agents {
-  agents [{
-    name: "checksum"
-    parameters {
-      key: "MD5:1/model.graphdef"
-      value: "541e63d72adb374f602056f2d5d012a9"
-    }
-  }]
 }
